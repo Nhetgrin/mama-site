@@ -1,0 +1,153 @@
+/* Сброс стилей */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to right, #ffefd5, #fce4ec);
+  color: #5d4037;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Загрузка */
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #fff0f5;
+  z-index: 9999;
+}
+
+.heart {
+  width: 50px;
+  height: 50px;
+  background-color: #ff69b4;
+  position: relative;
+  transform: rotate(45deg);
+  animation: beat 1s infinite;
+}
+
+.heart:before,
+.heart:after {
+  content: '';
+  width: 50px;
+  height: 50px;
+  background-color: #ff69b4;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart:before { left: -25px; }
+.heart:after { right: -25px; }
+
+@keyframes beat {
+  0% { transform: rotate(45deg) scale(1); }
+  50% { transform: rotate(45deg) scale(1.2); }
+  100% { transform: rotate(45deg) scale(1); }
+}
+
+/* Контейнер */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Заголовок */
+.header h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #e91e63;
+}
+
+/* Поздравление */
+.greeting {
+  margin: 30px 0;
+  padding: 20px;
+  background: #fff8f3;
+  border-left: 5px solid #ff69b4;
+  border-radius: 10px;
+}
+
+.greeting p {
+  margin-bottom: 15px;
+}
+
+/* Кнопка подарка */
+.gift-box {
+  text-align: center;
+  margin: 30px 0;
+}
+
+#openGiftBtn {
+  padding: 12px 25px;
+  font-size: 18px;
+  background-color: #ff69b4;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+#openGiftBtn:hover {
+  background-color: #ff4081;
+  transform: scale(1.05);
+}
+
+#giftMessage {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8bbd0;
+  border-radius: 10px;
+  display: none;
+}
+
+.hidden { display: none; }
+
+/* Галерея */
+.gallery {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.gallery h2 {
+  margin-bottom: 15px;
+  color: #e91e63;
+}
+
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.photos img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.photos img:hover {
+  transform: scale(1.05);
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+  .photos img {
+    width: 150px;
+    height: 150px;
+  }
+}
